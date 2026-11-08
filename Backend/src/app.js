@@ -14,7 +14,7 @@ const upload = multer({storage: storage });
 app.post('/create-post', upload.single("image"),async (req, res) => {
     try{
         if (!req.file) {
-            res.status(400).json({ message: "Image is required" });
+            return res.status(400).json({ message: "Image is required" });
         }
 
         const result = await uploadFile(req.file.buffer);
